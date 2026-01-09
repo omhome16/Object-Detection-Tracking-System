@@ -1,0 +1,85 @@
+# Object Detection + Tracking System Configuration
+
+# ============================================
+# YOLO Detection Settings
+# ============================================
+detector:
+  model: "yolov8n.pt"  # Options: yolov8n, yolov8s, yolov8m, yolov8l, yolov8x
+  confidence_threshold: 0.5
+  iou_threshold: 0.45
+  device: "auto"  # Options: auto, cpu, cuda, mps
+  
+  # Classes to detect (COCO class IDs)
+  # 0: person, 1: bicycle, 2: car, 3: motorcycle, 5: bus, 7: truck
+  target_classes:
+    people: [0]
+    vehicles: [2, 3, 5, 7]
+    all: null  # null means detect all classes
+
+# ============================================
+# DeepSORT Tracking Settings
+# ============================================
+tracker:
+  max_age: 30  # Max frames to keep track without detection
+  n_init: 3    # Frames before confirming track
+  max_iou_distance: 0.7
+  max_cosine_distance: 0.3
+  nn_budget: 100
+  embedder: "mobilenet"  # Options: mobilenet, torchreid, clip_RN50
+
+# ============================================
+# People Counter Settings
+# ============================================
+people_counter:
+  enabled: true
+  # Counting line (normalized coordinates 0-1)
+  line_start: [0.0, 0.5]
+  line_end: [1.0, 0.5]
+  # Direction: "horizontal" (up/down) or "vertical" (left/right)
+  direction: "horizontal"
+
+# ============================================
+# Vehicle Tracker Settings
+# ============================================
+vehicle_tracker:
+  enabled: true
+  speed_estimation: false
+  # ROI for counting (normalized coordinates)
+  roi: [[0.0, 0.3], [1.0, 0.3], [1.0, 0.9], [0.0, 0.9]]
+
+# ============================================
+# Retail Analytics Settings
+# ============================================
+retail_analytics:
+  enabled: true
+  # Define zones for dwell time analysis
+  zones:
+    entrance: [[0.0, 0.0], [0.3, 0.0], [0.3, 1.0], [0.0, 1.0]]
+    checkout: [[0.7, 0.0], [1.0, 0.0], [1.0, 1.0], [0.7, 1.0]]
+  dwell_threshold: 30  # Seconds to consider as "dwelling"
+  generate_heatmap: true
+
+# ============================================
+# Output Settings
+# ============================================
+output:
+  save_video: true
+  save_csv: true
+  output_dir: "output"
+  video_codec: "mp4v"
+  fps: 30
+  show_fps: true
+  show_count: true
+  show_tracks: true
+  track_trail_length: 30  # Frames to show track trail
+
+# ============================================
+# Visualization Colors (BGR format)
+# ============================================
+colors:
+  person: [0, 255, 0]      # Green
+  car: [255, 0, 0]         # Blue
+  truck: [0, 0, 255]       # Red
+  bus: [255, 255, 0]       # Cyan
+  motorcycle: [0, 255, 255] # Yellow
+  default: [255, 255, 255]  # White
